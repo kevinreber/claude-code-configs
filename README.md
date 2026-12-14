@@ -84,6 +84,9 @@ Specialized capabilities for domain-specific tasks:
 - `perf-sweep` - Evidence-backed performance opportunity scan
 - `docs-drift` - Documentation-versus-implementation audit
 
+**Design skills**:
+- `city-skyline` - Animated SVG city skylines in looping parallax layers, with a night mode
+
 ### Hooks
 Event-driven automations:
 - `pre-commit-lint` - Run linters before commits
