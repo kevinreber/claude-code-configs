@@ -27,11 +27,12 @@ A portable collection of reusable Claude Code configurations for consistent AI-a
 
 ### Install Specific Components
 ```bash
-./install.sh --commands      # Just slash commands
-./install.sh --agents        # Just custom agents
-./install.sh --skills        # Just skills
-./install.sh --hooks         # Just hooks
-./install.sh --guardrails    # Just guardrails
+./install.sh --commands         # Just slash commands
+./install.sh --agents           # Just custom agents
+./install.sh --skills           # Just repo-tracked skills
+./install.sh --external-skills  # Third-party community skills (3D/visualization) & deps
+./install.sh --hooks            # Just hooks
+./install.sh --guardrails       # Just guardrails
 ```
 
 ### Manual Installation
@@ -86,6 +87,50 @@ Specialized capabilities for domain-specific tasks:
 
 **Design skills**:
 - `city-skyline` - Animated SVG city skylines in looping parallax layers, with a night mode
+
+**External / community skills (3D, simulations & visual explainers)**:
+
+These third-party skills are installed directly to `~/.claude/skills/` rather than vendored into this repo (~185 MB of `node_modules`, demo videos, and pre-built examples) and are excluded in [`sync/sync-config.json`](sync/sync-config.json) so `/sync-from-global` stays lean. Install all 7 + their npm/Playwright dependencies on any machine with:
+
+```bash
+./install.sh --external-skills
+```
+
+| Skill | Source | What it does | Example use case |
+|---|---|---|---|
+| `/teardown` | [elvarofficial/teardown](https://github.com/elvarofficial/teardown) | Turns any physical machine or mechanism into an interactive offline 3D Three.js simulator you can pull apart, with live telemetry panels, auto-tour mode, and 60 fps video/procedural-audio export. | *"Build me a simulator of a 4-stroke motorcycle engine I can take apart and record a 20-second video of it."* |
+| `/anatomy` | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | Explains an abstract technical idea by inventing a crafted, interactive isometric physical object (SVG, optional WebGL shaders, or 3D mode) with live readouts and A4 PDF printing. | `"/anatomy explain how a token bucket rate limiter works, interactive"` |
+| `/factory` | [AirsupHQ/factory-skill](https://github.com/AirsupHQ/factory-skill) | Turns a one-line factory description into a live 3D tilt-shift miniature driven by a discrete-event simulation (cycle times, finite buffers, breakdowns, throughput HUD, and pulsing bottleneck detection). | `"/factory a line that makes 2,000 e-bike motors a day"` |
+| `/tinycharts` | [april-zhu.com/tinycharts](https://april-zhu.com/tinycharts) | Draws interactive, hand-drawn sketchbook sheets (9 diagram types) backed by a verified statechart whose buttons step through every state transition. | *"Draw a Tinycharts sheet showing how a letter gets delivered from mailbox to doorstep."* |
+| `/seecode` | [Aryanutkarsh/SeeCode](https://github.com/Aryanutkarsh/SeeCode) | Generates animated, explorable editorial diagrams in 45 types (architecture, sequence, ER, sankey, isometric, exploded views) from compact JSON specs, with PNG/SVG/GIF/MP4 export and codebase scanning. | *"Use SeeCode to diagram our auth flow from login endpoint to Postgres and JWT session, and export as SVG for docs."* |
+| `/anima` | [Garinmckayl/anima](https://github.com/Garinmckayl/anima) | Builds interactive, scientifically sourced isometric biology, neurobiology, and pharmacology figures with mechanism toggles, live readouts, and pinned citations for every number. | `"/anima visualize semaglutide acting on a pancreatic beta cell with glucose-dependent insulin release and cited numbers"` |
+| `/machine` | [AirsupHQ/machine-skill](https://github.com/AirsupHQ/machine-skill) | Generates photoreal, physics-driven 3D machine simulations in a single HTML file with PBR materials, real-dimension solvers, cutaway/explode/x-ray/break modes, and a 20–30 s film recorder. | `"/machine a turbofan jet engine, the kind that pushes a widebody off the runway"` |
+
+<details>
+<summary><b>Manual install & prerequisites</b></summary>
+
+Requires **Node.js 20+**, **Python 3**, **FFmpeg** (for video export), and **Chrome/Chromium** (Playwright Chromium is installed automatically by `./install.sh --external-skills`).
+
+```bash
+# 6 GitHub-hosted skills (update later with: npx skills update -g)
+npx -y skills add elvarofficial/teardown -g -a claude-code -y
+npx -y skills add wheresryan22/anatomy -g -a claude-code -y
+npx -y skills add AirsupHQ/factory-skill -g -a claude-code -y
+npx -y skills add Aryanutkarsh/SeeCode -g -a claude-code -y
+npx -y skills add Garinmckayl/anima -g -a claude-code -y
+npx -y skills add AirsupHQ/machine-skill -g -a claude-code -y
+
+# TinyCharts (tarball)
+mkdir -p ~/.claude/skills && curl -fsSL https://april-zhu.com/tinycharts/tinycharts.tar.gz | tar -xz -C ~/.claude/skills
+
+# Per-skill npm & Playwright Chromium dependencies
+npm install --prefix ~/.claude/skills/teardown && ~/.claude/skills/teardown/node_modules/.bin/playwright install chromium
+npm install --prefix ~/.claude/skills/machine && ~/.claude/skills/machine/node_modules/.bin/playwright install chromium
+npm install --prefix ~/.claude/skills/factory playwright
+npm ci --prefix ~/.claude/skills/anima/ani
+```
+
+</details>
 
 ### Hooks
 Event-driven automations:

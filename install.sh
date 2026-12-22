@@ -30,25 +30,27 @@ Claude Code Configurations Installer
 Usage: ./install.sh [OPTIONS]
 
 Options:
-    --all           Install all configurations
-    --agents        Install custom agents
-    --commands      Install slash commands
-    --skills        Install skills
-    --hooks         Install hooks (copies examples)
-    --guardrails    Install guardrails
-    --templates     Install CLAUDE.md templates
-    --mcp           Install MCP server configurations
-    --settings      Install global settings.json + plugin marketplace configs
-    --activity-db   Install activity-db CLI (required for v2 daily skills)
-    --symlink       Use symlinks instead of copying (for development)
-    --dry-run       Show what would be installed without installing
-    --uninstall     Remove installed configurations
-    -h, --help      Show this help message
+    --all               Install all repo-tracked configurations
+    --agents            Install custom agents
+    --commands          Install slash commands
+    --skills            Install repo-tracked skills
+    --external-skills   Install third-party community skills (3D/visualization) & deps
+    --hooks             Install hooks (copies examples)
+    --guardrails        Install guardrails
+    --templates         Install CLAUDE.md templates
+    --mcp               Install MCP server configurations
+    --settings          Install global settings.json + plugin marketplace configs
+    --activity-db       Install activity-db CLI (required for v2 daily skills)
+    --symlink           Use symlinks instead of copying (for development)
+    --dry-run           Show what would be installed without installing
+    --uninstall         Remove installed configurations
+    -h, --help          Show this help message
 
 Examples:
-    ./install.sh --all              # Install everything
-    ./install.sh --commands --skills # Install commands and skills
-    ./install.sh --symlink --all    # Symlink all configs (for development)
+    ./install.sh --all                  # Install all repo-tracked configs
+    ./install.sh --commands --skills    # Install commands and skills
+    ./install.sh --external-skills      # Install external community skills & deps
+    ./install.sh --symlink --all        # Symlink all configs (for development)
 EOF
     exit 0
 }
@@ -148,6 +150,79 @@ install_skills() {
         fi
     done
     print_success "Skills installed"
+}
+
+# Install external third-party community skills (not vendored in git)
+install_external_skills() {
+    print_info "Installing external community skills..."
+    local dest="$CLAUDE_DIR/skills"
+    local -a github_skills=(
+        "elvarofficial/teardown"
+        "wheresryan22/anatomy"
+        "AirsupHQ/factory-skill"
+        "Aryanutkarsh/SeeCode"
+        "Garinmckayl/anima"
+        "AirsupHQ/machine-skill"
+    )
+
+    if [[ "$DRY_RUN" == "true" ]]; then
+        for repo in "${github_skills[@]}"; do
+            echo "Would run: npx -y skills add $repo -g -a claude-code -y"
+        done
+        echo "Would download & extract: https://april-zhu.com/tinycharts/tinycharts.tar.gz -> $dest/tinycharts"
+        echo "Would install npm & Playwright Chromium dependencies for teardown, machine, factory, and anima/ani"
+        return
+    fi
+
+    if ! command -v npx &> /dev/null || ! command -v npm &> /dev/null; then
+        print_error "Node.js / npm / npx (Node 20+) is required for --external-skills"
+        return 1
+    fi
+
+    ensure_dir "$dest"
+
+    for repo in "${github_skills[@]}"; do
+        print_info "Installing $repo..."
+        npx -y skills add "$repo" -g -a claude-code -y
+    done
+
+    # TinyCharts (tarball release)
+    if command -v curl &> /dev/null && command -v tar &> /dev/null; then
+        print_info "Installing tinycharts from april-zhu.com..."
+        local tmp_archive
+        tmp_archive="$(mktemp /tmp/tinycharts.XXXXXX.tar.gz)"
+        curl -fsSL "https://april-zhu.com/tinycharts/tinycharts.tar.gz" -o "$tmp_archive"
+        tar -xzf "$tmp_archive" -C "$dest"
+        rm -f "$tmp_archive"
+    else
+        print_warning "curl/tar not found; skipping tinycharts."
+    fi
+
+    # Per-skill npm & Playwright dependencies
+    if [[ -f "$dest/teardown/package.json" ]]; then
+        print_info "Installing teardown dependencies & Playwright Chromium..."
+        npm install --prefix "$dest/teardown"
+        "$dest/teardown/node_modules/.bin/playwright" install chromium
+    fi
+
+    if [[ -f "$dest/machine/package.json" ]]; then
+        print_info "Installing machine dependencies & Playwright Chromium..."
+        npm install --prefix "$dest/machine"
+        "$dest/machine/node_modules/.bin/playwright" install chromium
+    fi
+
+    if [[ -d "$dest/factory" ]]; then
+        print_info "Installing Playwright for factory capture/record scripts..."
+        npm install --prefix "$dest/factory" playwright
+    fi
+
+    if [[ -f "$dest/anima/ani/package.json" ]]; then
+        print_info "Installing anima (.ani CLI) dependencies..."
+        npm ci --prefix "$dest/anima/ani"
+    fi
+
+    print_success "External community skills installed"
+    print_info "Tip: Run 'npx skills update -g' periodically to update GitHub-hosted skills."
 }
 
 # Install hooks
@@ -306,6 +381,7 @@ INSTALL_ALL="false"
 INSTALL_AGENTS="false"
 INSTALL_COMMANDS="false"
 INSTALL_SKILLS="false"
+INSTALL_EXTERNAL_SKILLS="false"
 INSTALL_HOOKS="false"
 INSTALL_GUARDRAILS="false"
 INSTALL_TEMPLATES="false"
@@ -334,6 +410,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         --skills)
             INSTALL_SKILLS="true"
+            shift
+            ;;
+        --external-skills)
+            INSTALL_EXTERNAL_SKILLS="true"
             shift
             ;;
         --hooks)
@@ -419,10 +499,12 @@ if [[ "$INSTALL_ALL" == "true" ]]; then
     install_mcp
     install_settings
     install_activity_db
+    [[ "$INSTALL_EXTERNAL_SKILLS" == "true" ]] && install_external_skills
 else
     [[ "$INSTALL_AGENTS" == "true" ]] && install_agents
     [[ "$INSTALL_COMMANDS" == "true" ]] && install_commands
     [[ "$INSTALL_SKILLS" == "true" ]] && install_skills
+    [[ "$INSTALL_EXTERNAL_SKILLS" == "true" ]] && install_external_skills
     [[ "$INSTALL_HOOKS" == "true" ]] && install_hooks
     [[ "$INSTALL_GUARDRAILS" == "true" ]] && install_guardrails
     [[ "$INSTALL_TEMPLATES" == "true" ]] && install_templates
