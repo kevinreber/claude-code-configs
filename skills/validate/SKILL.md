@@ -26,6 +26,31 @@ documentation or formatting changes need only one pass.
 Run build, test, lint, and type-check commands once against the real repository
 state; mechanical checks do not need independent duplication.
 
+## Prove findings by running them
+
+A finding that only reads as plausible is not a finding. Take each candidate
+issue as far down this scale as is cheap, and record where it stopped:
+
+1. **Asserted.** Reasoning only. Never reported as an issue.
+2. **Located.** A real `file:line`, or the dependency's own source, shows the behavior.
+3. **Traced.** The triggering scenario is walked step by step through the actual code.
+4. **Ran.** A test, repro script, or command calls the real code and prints the wrong result.
+5. **Reproduced.** The failure shows up in the running app or service.
+
+- Aim for level 4 on every Pass 1 and Pass 3 issue and on anything CRITICAL.
+  It is usually one small script that imports the real module and calls the
+  function in question.
+- Report a level 2 or 3 issue only when running it is impractical (production
+  data, special hardware, a deploy). Mark it `unproven` and name the run that
+  would settle it.
+- Drop level 1 candidates. Style, naming, and risks that need some future change
+  to matter do not count as findings.
+- When a change looks risky, find the one fact its safety depends on and prove
+  that fact at level 4, instead of listing every possible failure.
+- Keep repro scripts out of the repository (a scratch directory or throwaway
+  worktree) unless the user wants them committed as tests. On another author's
+  PR, never push them.
+
 ## Phase 0: Scope the Changes
 
 1. **Identify what changed:**
@@ -156,7 +181,7 @@ Check for:
 - What happens on first deploy to an existing system (migration safety)?
 - What happens on rollback — is the change reversible?
 
-**Output:** List of findings as `[PASS 3 ISSUE]` or `[PASS 3 OK]` per concern. For each issue, describe the exact scenario that triggers it.
+**Output:** List of findings as `[PASS 3 ISSUE]` or `[PASS 3 OK]` per concern. For each issue, describe the exact scenario that triggers it and the command that demonstrates it, per "Prove findings by running them".
 
 ---
 
@@ -329,7 +354,8 @@ After all passes and tests, produce one compact, consolidated report:
 **Scope:** <one sentence describing what was validated>
 
 ### Issues
-- [SEVERITY] `file:line` — <issue, impact, and required fix>
+- [SEVERITY] `file:line` — <issue, impact, and required fix> (proof: ran | traced | located)
+  `<command that shows it>` → <the output it printed>
 
 ### Checks
 - <grouped test, build, lint, or type-check result>
@@ -350,7 +376,7 @@ grouped check bullets.
 - **Do not publish the pass-by-pass analysis** — synthesize it
 - **Pass 7 must not re-examine code** — it reasons only from prior pass findings
 - **State findings as specific scenarios**, not vague concerns: "If `user` is null, line 47 will panic" not "null handling might be an issue"
-- **Distinguish real issues from hypotheticals** — mark theoretical concerns as `[WARN - THEORETICAL]` vs confirmed issues `[ISSUE - CONFIRMED]`
+- **Distinguish real issues from hypotheticals** — `[ISSUE - CONFIRMED]` means proof level 4 or 5; `[WARN - THEORETICAL]` means level 2 or 3 and must say which run would settle it
 - **Read the full file context**, not just the diff — bugs often come from misunderstanding existing behavior
 - **Be honest about confidence** — if you can't determine whether something is safe without running the code, say so
 - If the user says "quick validate" or "fast check", run only Passes 1, 3, and 7
