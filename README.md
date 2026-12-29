@@ -81,6 +81,7 @@ Specialized capabilities for domain-specific tasks:
 - `pr-create`, `pr-review`, `pr-simplicity-review`, `pr-comments-fix`, `pr-update` - Pull-request lifecycle
 - `pr-pipeline`, `pr-babysit` - End-to-end PR orchestration and monitoring
 - `worktree-gc` - Safe Git worktree inventory and cleanup
+- `handoff` - Write a self-contained handoff and, inside Herdr, open a fresh agent session beside the current one that picks up the work
 - `diagram` - Editable architecture and process diagrams
 - `perf-sweep` - Evidence-backed performance opportunity scan
 - `docs-drift` - Documentation-versus-implementation audit
