@@ -379,9 +379,9 @@ tags:
 
 ### Step 6: Enrich Project Notes
 
-For each project that had **5+ prompts** in the day, update its project note in `~/Projects/brain-vault/Projects/`.
+For each project that had **5+ prompts** in the day, update its project in `~/Projects/brain-vault/Projects/`. The dated history goes in a separate log file, `Projects/_logs/<name>-log.md`; the brief `Projects/<name>.md` holds only current state and is never given a daily-context block.
 
-**If the project note doesn't exist**, create it:
+**If the brief doesn't exist**, create it:
 ```yaml
 ---
 type: project
@@ -392,13 +392,28 @@ last_seen: YYYY-MM-DD
 
 ## Overview
 
-<!-- auto:daily-context:start -->
-<!-- auto:daily-context:end -->
+## Activity log
+
+Dated daily-context history lives in [[<name>-log]].
 
 ## Notes
 ```
 
-**If the project note already exists**, update the `<!-- auto:daily-context:start/end -->` block. If that block doesn't exist, add it **after `## Overview`** (or after `## Auto-generated context` if that section exists). Never touch content outside the auto block.
+**If the log file doesn't exist**, create it:
+```markdown
+---
+type: project-log
+project: "[[<name>]]"
+updated: YYYY-MM-DD
+---
+
+# <name> activity log
+
+<!-- auto:daily-context:start -->
+<!-- auto:daily-context:end -->
+```
+
+**If the log file exists**, update its `<!-- auto:daily-context:start/end -->` block and set `updated:`. If the brief has no `## Activity log` section linking to the log, add one after `## Overview`. If a legacy daily-context block is still in the brief, move its entries into the log rather than appending there. Never touch other content in either file.
 
 The auto block should contain a **running log** of what was done on this project, appended to (not replaced). Format:
 
@@ -418,7 +433,7 @@ The auto block should contain a **running log** of what was done on this project
 <!-- auto:daily-context:end -->
 ```
 
-**Also update frontmatter:**
+**Also update the brief's frontmatter:**
 - Set `last_seen` to today's date
 - If `status: stub` and there's now real content, promote to `status: active`
 
