@@ -437,7 +437,7 @@ The auto block should contain a **running log** of what was done on this project
 - Set `last_seen` to today's date
 - If `status: stub` and there's now real content, promote to `status: active`
 
-This is critical for the vault's purpose as an external brain — project notes should answer "what is this project and what have I done with it?" not just "how many times was it mentioned."
+This is critical for the vault's purpose as an external brain — the brief should answer "what is this project?" and its log "what have I done with it?", not just "how many times was it mentioned."
 
 ### Step 7: Extract Ideas & Backlog
 
