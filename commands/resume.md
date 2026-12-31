@@ -1,3 +1,7 @@
+---
+description: "Recover context fast after /clear, a fresh session, or a context switch by pulling just enough project state."
+---
+
 # Resume — Recover Context Fast
 
 Re-orient after `/clear`, a fresh session, or a context switch. Replaces the "let me re-explain everything" pattern with a single command that pulls just-enough state.

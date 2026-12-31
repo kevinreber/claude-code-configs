@@ -1,3 +1,7 @@
+---
+description: "Help design and evaluate software architecture decisions."
+---
+
 # Architecture Assistant
 
 Help design and evaluate software architecture decisions.

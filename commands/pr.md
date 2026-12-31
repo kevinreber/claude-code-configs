@@ -1,3 +1,7 @@
+---
+description: "Generate comprehensive PR descriptions from branch changes."
+---
+
 # Pull Request Description Generator
 
 Generate comprehensive PR descriptions from branch changes.

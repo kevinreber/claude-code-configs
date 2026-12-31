@@ -1,3 +1,7 @@
+---
+description: "Generate documentation for code, APIs, or projects."
+---
+
 # Documentation Generator
 
 Generate documentation for code, APIs, or projects.

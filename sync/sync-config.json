@@ -113,7 +113,8 @@
       "skill-creator@claude-plugins-official",
       "code-review@claude-plugins-official",
       "rust-analyzer-lsp@claude-plugins-official",
-      "vercel@claude-plugins-official"
+      "vercel@claude-plugins-official",
+      "kevinreber-skills@synced"
     ],
     "drop_permission_patterns": [
       "daily-logs",

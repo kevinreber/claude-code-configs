@@ -1,3 +1,7 @@
+---
+description: "Create or update this repo's Claude project memory at .claude/CLAUDE.md so an AI assistant can work effectively."
+---
+
 # /claude-md
 Create or update this repo's Claude project memory at .claude/CLAUDE.md so an AI assistant can work effectively.
 
