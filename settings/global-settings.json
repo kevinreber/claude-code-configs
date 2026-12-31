@@ -107,7 +107,8 @@
   },
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "vercel@claude-plugins-official": true
+    "vercel@claude-plugins-official": true,
+    "kevin-skills@synced": false
   },
   "effortLevel": "xhigh",
   "skipDangerousModePermissionPrompt": true,

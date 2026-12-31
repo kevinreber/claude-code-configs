@@ -12,6 +12,7 @@ This is a **configuration and documentation repo**, not a software project. Ther
 
 ```
 claude-code-configs/
+├── .claude-plugin/         # Plugin + marketplace manifests for claude.ai and cloud sessions
 ├── install.sh              # Main installer — copies configs to ~/.claude/
 ├── README.md               # User-facing documentation
 ├── agents/                 # Reusable custom agents
@@ -87,7 +88,7 @@ Files are copied to `~/.claude/`:
 ### Adding a New Slash Command
 
 1. Create `commands/<name>.md`
-2. Use the pattern: markdown with a `## Trigger` section describing when to activate
+2. Add YAML frontmatter with a `description`, then markdown with a `## Trigger` section describing when to activate
 3. See existing commands for examples
 
 ### Adding a New Skill
@@ -95,6 +96,14 @@ Files are copied to `~/.claude/`:
 1. Create `skills/<name>/SKILL.md`
 2. Add YAML frontmatter with `name` and a precise trigger description
 3. Put references and helper scripts under the same skill directory
+
+### Plugin Packaging
+
+The repo root is the `kevin-skills` plugin, listed by its own marketplace in
+`.claude-plugin/`. New files in `skills/`, `commands/`, and `agents/` ship
+automatically. Never add a top-level `bin/` folder (claude.ai refuses the
+plugin), give each command a `description` in its frontmatter, and reach bundled
+scripts through `${CLAUDE_SKILL_DIR}`. Check with `claude plugin validate .`.
 
 ### Adding a Hook Example
 

@@ -1,3 +1,7 @@
+---
+description: "Analyze code for performance issues and optimization opportunities."
+---
+
 # Performance Analysis
 
 Analyze code for performance issues and optimization opportunities.

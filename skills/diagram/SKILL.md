@@ -40,8 +40,7 @@ compact process diagrams.
 6. Use the installed skill scripts:
 
    ```bash
-   SKILL_DIR="${CLAUDE_PLUGIN_ROOT:+$CLAUDE_PLUGIN_ROOT/skills/diagram}"
-   SKILL_DIR="${SKILL_DIR:-$HOME/.claude/skills/diagram}"
+   SKILL_DIR="${CLAUDE_SKILL_DIR}"
    "$SKILL_DIR/scripts/check-tools.sh" graphviz
    "$SKILL_DIR/scripts/render.sh" <source> png --open
    ```

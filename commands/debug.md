@@ -1,3 +1,7 @@
+---
+description: "Help diagnose and fix bugs systematically."
+---
+
 # Systematic Debugging Assistant
 
 Help diagnose and fix bugs systematically.

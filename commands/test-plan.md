@@ -1,3 +1,7 @@
+---
+description: "Generate a comprehensive test plan for the specified code or feature."
+---
+
 # Test Plan Generator
 
 Generate a comprehensive test plan for the specified code or feature.

@@ -1,3 +1,7 @@
+---
+description: "Spec-driven feature development with the Discuss → Plan → Execute → Verify cycle."
+---
+
 # GSD: Get-Shit-Done Workflow
 
 Spec-driven feature development with the Discuss → Plan → Execute → Verify cycle.

@@ -1,3 +1,7 @@
+---
+description: "Analyze code and suggest refactoring improvements."
+---
+
 # Refactoring Assistant
 
 Analyze code and suggest refactoring improvements.

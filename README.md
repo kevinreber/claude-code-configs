@@ -43,6 +43,39 @@ cp -r agents/* ~/.claude/agents/
 cp -r skills/* ~/.claude/skills/
 ```
 
+### Use in claude.ai and cloud sessions (plugin)
+
+This repo is also a plugin marketplace. The `kevin-skills` plugin contains
+everything in `skills/`, `commands/`, and `agents/`. Hooks, settings, guardrails,
+and templates are not part of it.
+
+1. Open [Customize > Plugins](https://claude.ai/customize/plugins) and choose
+   **Add > Add marketplace**.
+2. Enter `kevinreber/claude-code-configs`, leave **Sync automatically** on, and
+   select **Sync**.
+3. Add the `kevin-skills` plugin.
+
+New cloud sessions then load the skills as `/kevin-skills:<name>`. Neither
+manifest sets a `version`, so every push to `main` counts as an update.
+
+**On a computer that uses `install.sh`**, the plugin also syncs from your
+claude.ai account, so each skill would appear twice (`/validate` and
+`/kevin-skills:validate`). Turn the synced copy off there:
+
+```bash
+claude plugin disable kevin-skills@synced
+```
+
+`./install.sh --settings` and `--all` set this too, through
+`settings/global-settings.json`. On a computer without `install.sh`, leave the
+synced copy on.
+
+`daily-recap-v2`, `daily-review-v2`, and `sync-from-global` need files on your
+own computer, so they do not work in cloud sessions.
+
+Do not add a top-level `bin/` folder: claude.ai refuses plugins that have one.
+Run `claude plugin validate .` after changing the manifests.
+
 ## Components
 
 ### Custom agents (`/agents`)
