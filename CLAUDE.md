@@ -99,7 +99,7 @@ Files are copied to `~/.claude/`:
 
 ### Plugin Packaging
 
-The repo root is the `kevin-skills` plugin, listed by its own marketplace in
+The repo root is the `kevinreber-skills` plugin, listed by its own marketplace in
 `.claude-plugin/`. New files in `skills/`, `commands/`, and `agents/` ship
 automatically. Never add a top-level `bin/` folder (claude.ai refuses the
 plugin), give each command a `description` in its frontmatter, and reach bundled

@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "kevin-skills",
+      "name": "kevinreber-skills",
       "source": "./",
       "description": "Kevin's personal Claude skills, slash commands, and agents: pull-request workflow, code validation, language guides, diagrams, Obsidian, and more."
     }

@@ -45,7 +45,7 @@ cp -r skills/* ~/.claude/skills/
 
 ### Use in claude.ai and cloud sessions (plugin)
 
-This repo is also a plugin marketplace. The `kevin-skills` plugin contains
+This repo is also a plugin marketplace. The `kevinreber-skills` plugin contains
 everything in `skills/`, `commands/`, and `agents/`. Hooks, settings, guardrails,
 and templates are not part of it.
 
@@ -53,17 +53,17 @@ and templates are not part of it.
    **Add > Add marketplace**.
 2. Enter `kevinreber/claude-code-configs`, leave **Sync automatically** on, and
    select **Sync**.
-3. Add the `kevin-skills` plugin.
+3. Add the `kevinreber-skills` plugin.
 
-New cloud sessions then load the skills as `/kevin-skills:<name>`. Neither
+New cloud sessions then load the skills as `/kevinreber-skills:<name>`. Neither
 manifest sets a `version`, so every push to `main` counts as an update.
 
 **On a computer that uses `install.sh`**, the plugin also syncs from your
 claude.ai account, so each skill would appear twice (`/validate` and
-`/kevin-skills:validate`). Turn the synced copy off there:
+`/kevinreber-skills:validate`). Turn the synced copy off there:
 
 ```bash
-claude plugin disable kevin-skills@synced
+claude plugin disable kevinreber-skills@synced
 ```
 
 `./install.sh --settings` and `--all` set this too, through
